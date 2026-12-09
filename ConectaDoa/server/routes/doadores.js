@@ -4,11 +4,13 @@ import { validarDoador } from "../validacao.js";
 
 const router = Router();
 const CAMPOS = "id_doador, nome, email, telefone, data_cadastro";
+
 // GET /api/doadores
 router.get("/", async (req, res) => {
  const [doadores] = await db.execute(`SELECT ${CAMPOS} FROM doador ORDER BY nome`);
  res.json(doadores);
 });
+
 // GET /api/doadores/:id
 router.get("/:id", async (req, res) => {
  const [linhas] = await db.execute(`SELECT ${CAMPOS} FROM doador WHERE id_doador = ?`, [
@@ -17,6 +19,7 @@ router.get("/:id", async (req, res) => {
  if (linhas.length === 0) return res.status(404).json({ erro: "Doador não encontrado" });
  res.json(linhas[0]);
 });
+
 // POST /api/doadores
 router.post("/", async (req, res) => {
  const erro = validarDoador(req.body);

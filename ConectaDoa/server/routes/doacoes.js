@@ -1,7 +1,9 @@
 import { Router } from "express";
 import db from "../db.js";
 import { validarDoacao } from "../validacao.js";
+
 const router = Router();
+
 // GET /api/doacoes: cada doação com o doador e a lista de itens
 router.get("/", async (req, res) => {
  const [linhas] = await db.execute(`
@@ -14,6 +16,7 @@ router.get("/", async (req, res) => {
  JOIN item i ON i.id_item = di.id_item
  ORDER BY d.data_doacao DESC, d.id_doacao DESC, i.nome
  `);
+
  // O JOIN devolve uma linha por item. Aqui agrupamos as linhas por doação.
  const doacoes = new Map();
  for (const linha of linhas) {
@@ -35,6 +38,7 @@ router.get("/", async (req, res) => {
  }
  res.json([...doacoes.values()]);
 });
+
 // POST /api/doacoes: grava a doação e os itens em uma única transação
 router.post("/", async (req, res) => {
  const erro = validarDoacao(req.body);
