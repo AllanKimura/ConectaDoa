@@ -3,6 +3,13 @@
 SET NAMES utf8mb4;
 USE conectadoa;
 
+-- Usuário de demonstração
+-- e-mail: voluntario@exemplo.com senha: conectadoa123
+-- O banco guarda só o hash bcrypt da senha, nunca a senha.
+INSERT INTO usuario (nome, email, senha_hash) VALUES
+ ('Voluntário Demo', 'voluntario@exemplo.com',
+ '$2b$10$gwz8X12zwrcAoLG.L6MwNeJZ0levIEyMj8LpnGWUyHLGvf4BWF5ay');
+
 INSERT INTO categoria (nome) VALUES
  ('Alimento'),
  ('Higiene'),
@@ -18,7 +25,7 @@ INSERT INTO item (id_categoria, nome, unidade) VALUES
  (2, 'Fralda infantil', 'pacote'),
  (3, 'Agasalho', 'peça'),
  (3, 'Cobertor', 'unidade');
- 
+
 INSERT INTO doador (nome, email, telefone) VALUES
  ('Mercado Bom Preço', 'contato@bompreco.exemplo.com', '(11) 3333-1000'),
  ('Ana Souza', 'ana.souza@exemplo.com', '(11) 98888-1001'),

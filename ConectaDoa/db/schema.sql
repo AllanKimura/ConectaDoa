@@ -4,6 +4,15 @@ SET NAMES utf8mb4;
 DROP DATABASE IF EXISTS conectadoa;
 CREATE DATABASE conectadoa CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE conectadoa;
+
+CREATE TABLE usuario (
+ id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+ nome VARCHAR(100) NOT NULL,
+ email VARCHAR(100) NOT NULL UNIQUE,
+ senha_hash CHAR(60) NOT NULL,
+ criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE doador (
  id_doador INT AUTO_INCREMENT PRIMARY KEY,
  nome VARCHAR(150) NOT NULL,
@@ -11,10 +20,12 @@ CREATE TABLE doador (
  telefone VARCHAR(20),
  data_cadastro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
 CREATE TABLE categoria (
  id_categoria INT AUTO_INCREMENT PRIMARY KEY,
  nome VARCHAR(60) NOT NULL UNIQUE
 );
+
 CREATE TABLE item (
  id_item INT AUTO_INCREMENT PRIMARY KEY,
  id_categoria INT NOT NULL,
@@ -22,6 +33,7 @@ CREATE TABLE item (
  unidade VARCHAR(20) NOT NULL DEFAULT 'unidade',
  FOREIGN KEY (id_categoria) REFERENCES categoria (id_categoria)
 );
+
 CREATE TABLE doacao (
  id_doacao INT AUTO_INCREMENT PRIMARY KEY,
  id_doador INT NOT NULL,
@@ -30,6 +42,7 @@ CREATE TABLE doacao (
  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY (id_doador) REFERENCES doador (id_doador)
 );
+
 CREATE TABLE doacao_item (
  id_doacao INT NOT NULL,
  id_item INT NOT NULL,
