@@ -34,7 +34,7 @@ O sistema possui cadastro de doadores, registro de doações com itens e autenti
 
    ```sh
    git clone https://github.com/AllanKimura/ConectaDoa.git
-   cd ConectaDoa
+   cd ConectaDoa/ConectaDoa
    ```
 
 2. Instale as dependências:
